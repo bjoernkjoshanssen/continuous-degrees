@@ -1,0 +1,10 @@
+name = "continuousDegrees"
+defaultTargets = ["ContinuousDegrees"]
+
+[[require]]
+name = "RequestProject"
+git = "https://github.com/bjoernkjoshanssen/tt-auto.git"
+rev = "99621af8867a5d272b16eb1454a15f59fb43e9ea"
+
+[[lean_lib]]
+name = "ContinuousDegrees"
