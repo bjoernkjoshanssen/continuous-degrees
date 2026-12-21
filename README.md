@@ -43,9 +43,9 @@ and the almost totality of every point.
 
 ## Palomar statement
 
-$
+$$
 \lvert\operatorname{Aut}(\mathcal D_r)\rvert=1.
-$
+$$
 
 The [Challenge](ContinuousChallenge.lean) gives a self-contained statement
 over Mathlib. It describes oracle programs, the approximation guarantee
