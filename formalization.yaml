@@ -13,8 +13,8 @@ project:
     sequences gives the order. We prove that this order exists and that any
     bijection preserving and reflecting its order fixes every degree.
     The proof constructs a family of Turing degrees such that distinct
-    continuous degrees have different sets of upper bounds in this family. Above each member of the family, an
-    order condition on joins picks out a full Turing cone. Comparing these
+    continuous degrees have different sets of upper bounds in this family.
+    Above each member of the family, an order condition on joins picks out a full Turing cone. Comparing these
     cones forces the automorphism to fix the family pointwise. No regularity
     assumption on the automorphism or prior preservation of the Turing
     degrees is required.
@@ -81,8 +81,9 @@ related_formalizations:
     note: >-
       The version imported through tt-auto supplies the oracle calculus,
       Turing degrees and finite computations. The independent statement
-      reproduces the nine instruction constructors and evaluation rules
-      under Apache-2.0. See NOTICE for the upstream credits.
+      reproduces the nine instruction constructors, their tree encoding
+      and the evaluation rules under Apache-2.0. The encoding supplies
+      a pattern matcher shared by the evaluator. See NOTICE for credits.
 
 status:
   scope: >-
