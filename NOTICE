@@ -2,11 +2,16 @@ Rigidity of the continuous degrees
 Bjørn Kjos-Hanssen
 
 The repository uses the Apache License, Version 2.0.
-ContinuousChallenge.lean reproduces OracleCode and its evaluation rules from
+ContinuousChallenge.lean reproduces OracleCode, toTree and the evaluation rules from
 OAI/Computability/DegreeRigidity/Computability/OracleCode.lean in
 https://github.com/bjoernkjoshanssen/tt-auto/tree/99621af8867a5d272b16eb1454a15f59fb43e9ea
-with independent imports and documentation and without the machine encoding
-or auxiliary theorems. The Solution imports that project's oracle calculus
+with independent imports and documentation. The EncodableTree datatype
+comes from Effective/EncodableTree.lean in the same development.
+Copyright (c) 2024 Kyle Miller. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Kyle Miller
+
+The Solution imports that project's oracle calculus
 and its theorem on isomorphisms of principal Turing cones.
 
 The upstream NOTICE follows.
