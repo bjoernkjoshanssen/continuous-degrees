@@ -1,0 +1,9 @@
+{
+  "challenge_module": "ContinuousChallenge",
+  "solution_module": "ContinuousSolution",
+  "theorem_names": [
+    "ContinuousDegrees.Palomar.exists_presentation",
+    "ContinuousDegrees.Palomar.rigidity"
+  ],
+  "permitted_axioms": ["propext", "Classical.choice", "Quot.sound"]
+}
