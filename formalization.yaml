@@ -1,0 +1,176 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/99c678e569c7c4c0772db297c5ddd5e4c9b6322e/schema/v0.4.schema.json
+version: "v0.4"
+
+project:
+  name: "Rigidity of the continuous degrees"
+  description: >-
+    Every order automorphism of Joseph Miller’s continuous degrees is the identity.
+    Thus the automorphism group of D_r has cardinality one. A continuous degree
+    measures the information needed to approximate a point of a computable
+    metric space. We use sequences of reals in the unit interval. One sequence
+    reduces to another if a single oracle program converts every fast name of
+    the second into a fast name of the first. Identifying mutually reducible
+    sequences gives the order. We prove that this order exists and that any
+    bijection preserving and reflecting its order fixes every degree.
+    The proof constructs a family of Turing degrees such that distinct
+    continuous degrees have different sets of upper bounds in this family. Above each member of the family, an
+    order condition on joins picks out a full Turing cone. Comparing these
+    cones forces the automorphism to fix the family pointwise. No regularity
+    assumption on the automorphism or prior preservation of the Turing
+    degrees is required.
+  authors: ["Bjørn Kjos-Hanssen"]
+  responsible_maintainers: ["Bjørn Kjos-Hanssen"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.LO"]
+  msc2020: ["03D30", "03D78", "03B35"]
+
+sources:
+  - title: "Rigidity of the continuous degrees"
+    type: "paper"
+    relationship: "formalizes"
+    id: "sha256:d86d9ad47df478c49d0936dab9821b744e8edb571ceb89d3f17729831337f784"
+    location: "Unpublished research note, 20 December 2026, Theorem 1 and Section 4"
+    note: >-
+      ChatGPT prepared this three-page working note for Bjørn Kjos-Hanssen
+      before the Lean formalization. The digest identifies the PDF. The
+      repository’s PROOF.md gives a public account of the argument actually
+      formalized, including the changes to the generic construction.
+  - title: "Degrees of unsolvability of continuous functions"
+    authors: ["Joseph S. Miller"]
+    type: "paper"
+    relationship: "adapts"
+    id: "https://people.math.wisc.edu/~jsmiller8/Papers/continuous.pdf"
+    location: "Journal of Symbolic Logic 69 (2004), 555–584, Proposition 3.5, Theorem 4.2 and Corollary 4.3"
+    note: >-
+      The Hilbert-cube presentation motivates the statement. The project
+      proves the spectrum characterization for its fast names, using
+      Selman’s finite-extension argument for enumerations.
+  - title: "Characterizing the continuous degrees"
+    authors: ["Uri Andrews", "Gregory Igusa", "Joseph S. Miller", "Mariya I. Soskova"]
+    type: "paper"
+    relationship: "adapts"
+    id: "https://people.math.wisc.edu/~soskova/preprints/codable.pdf"
+    location: "Israel Journal of Mathematics 234 (2019), 743–767, Lemma 3.2"
+    note: >-
+      The Lean proof derives the needed almost totality implication
+      using base-four intervals with digits 1 and 2. It does not use
+      the converse characterization as a hypothesis.
+  - title: "Degrees of generic sets"
+    authors: ["Carl G. Jockusch, Jr."]
+    type: "paper"
+    relationship: "background"
+    location: "Recursion Theory: Its Generalisations and Applications, London Mathematical Society Lecture Note Series 45 (1980), Section 6"
+    note: >-
+      The generic alternative in the working note uses cupping for
+      2-generic degrees. The formal proof constructs the required
+      cupping join directly.
+
+related_formalizations:
+  - id: "https://github.com/bjoernkjoshanssen/tt-auto/tree/99621af8867a5d272b16eb1454a15f59fb43e9ea"
+    relationship: "builds-on"
+    note: >-
+      The proof imports OAI.TuringRigidity.TwoConeMain.cones_orderIso_iff
+      from the development of pairwise rigidity of principal Turing
+      cones. It uses that result to compare two bases in the ordinary
+      Turing degrees. The continuous-degree construction, separation
+      and rigidity proof are in this repository.
+  - id: "https://github.com/openai/math/tree/fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb/lean/OAI/Computability/DegreeRigidity"
+    relationship: "builds-on"
+    note: >-
+      The version imported through tt-auto supplies the oracle calculus,
+      Turing degrees and finite computations. The independent statement
+      reproduces the nine instruction constructors and evaluation rules
+      under Apache-2.0. See NOTICE for the upstream credits.
+
+status:
+  scope: >-
+    The full order of continuous degrees in the Hilbert-cube presentation.
+    The existence theorem supplies an actual partial order and a surjective
+    degree map. The rigidity theorem applies to every partial order with
+    this presentation. The conclusion includes both equality with the
+    identity and the cardinality of the automorphism group. The proof counts
+    exclude the two intentional statement holes in ContinuousChallenge.lean.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "ContinuousDegrees.Palomar.exists_presentation"
+      file: "ContinuousSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+    - declaration: "ContinuousDegrees.Palomar.rigidity"
+      file: "ContinuousSolution.lean"
+      comparator_config: "comparator.json"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      literature_dependencies: []
+
+automation:
+  methods:
+    - method: "manual"
+      tool_setup: >-
+        Bjørn Kjos-Hanssen posed the question, identified Miller’s
+        degree structure, directed the project and supplied the
+        repository and the connection to the two-cone formalization.
+    - method: "agent"
+      models: ["OpenAI ChatGPT", "OpenAI Codex"]
+      framework: "ChatGPT with Lean and GitHub tools"
+      tool_setup: >-
+        ChatGPT developed the mathematical argument and wrote the
+        research note. Codex developed and checked the Lean proof,
+        including the generic construction, and prepared the statement,
+        verification files and registry metadata.
+      prompting_notes: >-
+        The maintainer requested a rigidity argument, a Lean proof
+        building on the two-cone theorem, and a separate registry entry.
+  notes: >-
+    AI assistance included mathematical reasoning and proof design as well
+    as implementation. Earlier libraries have separate credits in NOTICE.
+
+fidelity:
+  divergences: >-
+    We work with coordinatewise dyadic names of Hilbert-cube points.
+    The equivalence with the presentation over arbitrary computable
+    metric spaces is justified externally by Miller’s Proposition 3.5.
+    The project proves the uniform spectrum criterion within this model.
+    It follows the generic alternative in Section 4 of the working note,
+    replacing the appeal to general genericity and cupping theorems with
+    specific finite-extension constructions. It proves the local diamond
+    argument above positive total degrees. The conclusion is unrestricted
+    order rigidity. First-order definability of all total degrees is
+    outside the claim.
+
+review:
+  status: "self-assessed"
+  notes: >-
+    The substantive proof was merged in pull request 1. The build,
+    statement and axiom checks and Lean kernel replay for that proof
+    are recorded there. The separate submission adds an independent
+    statement and transport to arbitrary presentations. No independent
+    human peer review or determination of priority is claimed.
+
+alignment:
+  namespace: "ContinuousDegrees.Palomar"
+  statements:
+    - source: "Hilbert-cube presentation of the degree order in Theorem 1"
+      lean: "ContinuousDegrees.Palomar.exists_presentation"
+      module: "ContinuousSolution"
+      status: "proved"
+      note: "The map Dr.mk realizes the specified comparison by uniform oracle programs."
+    - source: "Rigidity of the continuous degrees, Theorem 1"
+      lean: "ContinuousDegrees.Palomar.rigidity"
+      module: "ContinuousSolution"
+      status: "proved"
+      note: >-
+        Conjugating by presentationIso transfers the concrete rigidity
+        theorem to every presentation. Existence of the identity and
+        uniqueness give the cardinality-one formulation.
+
+acknowledgements: >-
+  This proof uses Lean, Mathlib, the Turing cone development in tt-auto
+  and OpenAI’s DegreeRigidity library. External works retain their own
+  licences.

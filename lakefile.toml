@@ -1,5 +1,5 @@
 name = "continuousDegrees"
-defaultTargets = ["ContinuousDegrees"]
+defaultTargets = ["ContinuousDegrees", "ContinuousChallenge", "ContinuousSolution"]
 
 [[require]]
 name = "RequestProject"
@@ -8,3 +8,11 @@ rev = "99621af8867a5d272b16eb1454a15f59fb43e9ea"
 
 [[lean_lib]]
 name = "ContinuousDegrees"
+
+[[lean_lib]]
+name = "ContinuousChallenge"
+roots = ["ContinuousChallenge"]
+
+[[lean_lib]]
+name = "ContinuousSolution"
+roots = ["ContinuousSolution"]

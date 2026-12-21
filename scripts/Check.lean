@@ -1,6 +1,6 @@
 module
 
-import ContinuousDegrees
+import ContinuousSolution
 import Lean.Util.CollectAxioms
 
 /- Run with `lake env lean scripts/Check.lean`. -/
@@ -31,11 +31,14 @@ example (π : Dr ≃o Dr) : ∀ x, π x = x := fixed π
 #print axioms OAI.TuringRigidity.TwoConeMain.cones_orderIso_iff
 #print axioms ContinuousDegrees.rigidity
 #print axioms ContinuousDegrees.fixed
+#print axioms ContinuousDegrees.Palomar.exists_presentation
+#print axioms ContinuousDegrees.Palomar.rigidity
 
 -- Reject extra assumptions even when the printed output goes unread.
 run_cmd do
   for decl in [``repReduces_iff, ``almost_total, ``separate, ``rigidity_of_two_cones,
-      ``OAI.TuringRigidity.TwoConeMain.cones_orderIso_iff, ``rigidity, ``fixed] do
+      ``OAI.TuringRigidity.TwoConeMain.cones_orderIso_iff, ``rigidity, ``fixed,
+      ``Palomar.exists_presentation, ``Palomar.rigidity] do
     for a in (← Lean.collectAxioms decl) do
       unless [``propext, ``Classical.choice, ``Quot.sound].contains a do
         throwError "{decl} depends on unexpected axiom {a}"

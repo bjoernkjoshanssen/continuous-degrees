@@ -41,6 +41,37 @@ inclusion of the Turing spectra of names. The proof includes the conversions
 between fast names and strict cuts, the required uniformization argument,
 and the almost totality of every point.
 
+## Palomar statement
+
+$
+\lvert\operatorname{Aut}(\mathcal D_r)\rvert=1.
+$
+
+The [Challenge](ContinuousChallenge.lean) gives a self-contained statement
+over Mathlib. It describes oracle programs, the approximation guarantee
+above, and the exact comparison that a surjective degree map must induce.
+The [Solution](ContinuousSolution.lean) imports the proof independently.
+[Comparator](comparator.json) checks two declarations in
+`ContinuousDegrees.Palomar`.
+
+| Declaration | Mathematical content |
+| --- | --- |
+| `exists_presentation` | The quotient by mutual uniform reducibility realizes the specified order. |
+| `rigidity` | In every presentation of this order, each automorphism is the identity and the group has cardinality one. |
+
+Surjectivity and exact comparison exclude extra points and ensure that
+two sequences have the same image precisely when each reduces to the
+other. The first theorem supplies the degree map. The second transports
+the quotient theorem along the resulting order isomorphism.
+
+The two deliberate `sorry` placeholders belong only to the Challenge.
+The [public abstract and provenance](formalization.yaml) describe the
+continuous-degree result. The theorem on Turing cones enters only on
+the proof side. The [proof guide](PROOF.md) explains how the construction
+separates continuous degrees without assuming automorphisms preserve
+totality. First-order definability of the total degrees remains a separate
+question.
+
 ## Build and check
 
 Use the toolchain specified in `lean-toolchain`. From the repository root run
@@ -57,6 +88,14 @@ Lake pins that revision and all transitive dependencies. The check script
 expands the quotient order to the formula for names above, checks both
 forms of the theorem, and fails if a checked declaration depends on any
 axiom outside `propext`, `Classical.choice` and `Quot.sound`.
+
+On Linux with Bubblewrap, run `lake comparator` to compare the two
+modules locally. To also run the bundled NanoDa and con-ron kernels,
+use `bash scripts/verify-comparator.sh`. This generates a temporary
+checker configuration and leaves the submitted JSON unchanged.
+The registry performs its own verification on the
+submitted commit. Use the repository root, `comparator.json` and
+`formalization.yaml` for this standalone result.
 
 For a shorter first build while reading the proof, run
 
