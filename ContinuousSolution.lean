@@ -34,7 +34,8 @@ def Presents {D : Type*} [PartialOrder D] (d : (ℕ → Set.Icc (0 : ℝ) 1) →
 theorem canonical : Presents Dr.mk := by
   refine ⟨Dr.mk_surjective, ?_⟩
   intro x y
-  simp only [Dr.mk_le_mk, RepReduces, Cube.isName_iff, Names, lift]
+  simp only [Dr.mk_le_mk, RepReduces, Cube.isName_iff, Names]
+  rfl
 
 /-- The specification is inhabited by the quotient under mutual reducibility. -/
 theorem exists_presentation :
